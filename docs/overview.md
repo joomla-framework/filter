@@ -126,6 +126,9 @@ OutputFilter::stripImages($html);
 OutputFilter::stripIframes($html);
 ```
 
+`objectHtmlSafe()` skips arrays, objects, empty values and any property whose name starts with an
+underscore; everything else is escaped in place.
+
 `stringUrlSafe()` transliterates. Without a `Language` instance it uses the built-in en-GB
 transliteration; give it one for language-specific rules:
 
