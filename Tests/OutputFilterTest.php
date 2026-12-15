@@ -94,6 +94,31 @@ class OutputFilterTest extends TestCase
     }
 
     /**
+     * Sends an object with underscores in its property names to the object filter.
+     */
+    public function testObjectHtmlSafeWithUnderscoresInThePropertyNames()
+    {
+        $object = (object) [
+            'a_string' => '<script>alert();</script>',
+            '_private' => '<script>alert();</script>',
+        ];
+
+        $this->object->objectHtmlSafe($object);
+
+        $this->assertEquals(
+            '&lt;script&gt;alert();&lt;/script&gt;',
+            $object->a_string,
+            'A property with an underscore inside its name should be escaped'
+        );
+
+        $this->assertEquals(
+            '<script>alert();</script>',
+            $object->_private,
+            'A property whose name starts with an underscore should be left alone'
+        );
+    }
+
+    /**
      * Tests enforcing XHTML links.
      */
     public function testLinkXhtmlSafe()
