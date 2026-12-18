@@ -231,6 +231,36 @@ class InputFilterTest extends TestCase
                 27.3e-34,
                 'From generic cases',
             ],
+            'float without integer part' => [
+                'float',
+                '.25',
+                0.25,
+                'From generic cases',
+            ],
+            'negative float without integer part' => [
+                'float',
+                'abc-.456abc',
+                -0.456,
+                'From generic cases',
+            ],
+            'float without integer part and with exponent' => [
+                'float',
+                '+.5e2',
+                50.0,
+                'From generic cases',
+            ],
+            'float with trailing dot' => [
+                'float',
+                '12.',
+                12.0,
+                'From generic cases',
+            ],
+            'dot without digits is no float' => [
+                'float',
+                'a.b 7',
+                7.0,
+                'From generic cases',
+            ],
             'float_11' => [
                 'float',
                 [1.0, 3.1, 6.2],

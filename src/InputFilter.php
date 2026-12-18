@@ -1009,7 +1009,8 @@ class InputFilter
      */
     private function cleanFloat($source)
     {
-        $pattern = '/[-+]?[0-9]+(\.[0-9]+)?([eE][-+]?[0-9]+)?/';
+        // The integer part is optional if there is a fraction, as in PHP's own float syntax: ".25" is 0.25
+        $pattern = '/[-+]?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?:[eE][-+]?[0-9]+)?/';
 
         preg_match($pattern, $source, $matches);
 
