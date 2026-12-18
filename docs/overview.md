@@ -20,7 +20,7 @@ $filter = new InputFilter();
 
 $filter->clean($value, 'int');       // first integer found, or 0
 $filter->clean($value, 'uint');      // as above, absolute
-$filter->clean($value, 'float');     // first float found, or 0.0
+$filter->clean($value, 'float');     // first float found, or 0.0; ".25" is 0.25
 $filter->clean($value, 'bool');      // (bool) cast
 $filter->clean($value, 'word');      // A-Z and underscore only
 $filter->clean($value, 'alnum');     // A-Z and 0-9 only
