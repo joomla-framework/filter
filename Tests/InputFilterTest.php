@@ -2310,6 +2310,46 @@ class InputFilterTest extends TestCase
     }
 
     /**
+     * Data for the tests of the $selfCloseSingleTags property
+     *
+     * @return  array  The source, the result with the property set to true and the result with it set to false
+     */
+    public static function casesSingleTags(): array
+    {
+        return [
+            'br'                              => ['test<br>test', 'test<br />test', 'test<br>test'],
+            'self-closing br'                 => ['test<br />test', 'test<br />test', 'test<br />test'],
+            'img'                             => ['<img src="a.png">', '<img src="a.png" />', '<img src="a.png">'],
+            'self-closing img'                => ['<img src="a.png" />', '<img src="a.png" />', '<img src="a.png" />'],
+            'self-closing img without space'  => ['<img src="a.png"/>', '<img src="a.png" />', '<img src="a.png" />'],
+            'unclosed element'                => ['<p>open only', '<p />open only', '<p>open only'],
+            'single tag inside an element'    => ['<div><br></div>', '<div><br /></div>', '<div><br></div>'],
+            'element with a closing tag'      => ['<p>x</p><br>', '<p>x</p><br />', '<p>x</p><br>'],
+            'attribute value ending in slash' => ['<a href="/x/">x</a>', '<a href="/x/">x</a>', '<a href="/x/">x</a>'],
+        ];
+    }
+
+    /**
+     * Tags without a closing tag are rewritten as self-closing tags by default and kept as written on request
+     *
+     * @param   string  $source    The HTML to filter
+     * @param   string  $rewritten The expected result with $selfCloseSingleTags set to true
+     * @param   string  $kept      The expected result with $selfCloseSingleTags set to false
+     */
+    #[DataProvider('casesSingleTags')]
+    public function testSingleTagsAreKeptAsWrittenOnRequest(string $source, string $rewritten, string $kept): void
+    {
+        $filter = new InputFilter([], [], InputFilter::ONLY_BLOCK_DEFINED_TAGS, InputFilter::ONLY_BLOCK_DEFINED_ATTRIBUTES);
+
+        $this->assertTrue($filter->selfCloseSingleTags, 'Single tags are rewritten by default');
+        $this->assertSame($rewritten, $filter->clean($source, 'html'));
+
+        $filter->selfCloseSingleTags = false;
+
+        $this->assertSame($kept, $filter->clean($source, 'html'));
+    }
+
+    /**
      * Test object filtering
      */
     public function testCleanObject()
