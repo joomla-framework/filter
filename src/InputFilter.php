@@ -1144,13 +1144,17 @@ class InputFilter
      */
     private function cleanPath($source)
     {
-        $linuxPattern = '/^[A-Za-z0-9_\/-]+[A-Za-z0-9_\.-]*([\\\\\/]+[A-Za-z0-9_-]+[A-Za-z0-9_\.-]*)*$/';
+        /*
+         * A segment may start with one dot (hidden files and folders such as ".htaccess" or "._hideMe"), if the
+         * dot is followed by a letter, digit, underscore or hyphen. That excludes the segments "." and "..".
+         */
+        $linuxPattern = '/^(\.(?=[A-Za-z0-9_-]))?[A-Za-z0-9_\/-]+[A-Za-z0-9_\.-]*([\\\\\/]+\.?[A-Za-z0-9_-]+[A-Za-z0-9_\.-]*)*$/';
 
         if (preg_match($linuxPattern, $source)) {
             return preg_replace('~/+~', '/', $source);
         }
 
-        $windowsPattern = '/^([A-Za-z]:(\\\\|\/))?[A-Za-z0-9_-]+[A-Za-z0-9_\.-]*((\\\\|\/)+[A-Za-z0-9_-]+[A-Za-z0-9_\.-]*)*$/';
+        $windowsPattern = '/^([A-Za-z]:(\\\\|\/))?\.?[A-Za-z0-9_-]+[A-Za-z0-9_\.-]*((\\\\|\/)+\.?[A-Za-z0-9_-]+[A-Za-z0-9_\.-]*)*$/';
 
         if (preg_match($windowsPattern, $source)) {
             return preg_replace('~(\\\\|\/)+~', '\\', $source);
