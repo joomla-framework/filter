@@ -108,7 +108,8 @@ if ($id === 0 || (string) $id !== $input->get('id', '', 'raw')) {
 
 The same applies to `path`: it accepts absolute paths (`/etc/passwd` passes) and returns `''` for
 anything containing a space or a non-ASCII character, so it neither confines a path to a directory
-nor round-trips ordinary filenames.
+nor round-trips ordinary filenames. A file or folder name may start with one dot (`.htaccess`,
+`/var/www/.cache/tmp`); a name that starts with two dots is rejected.
 
 ## `OutputFilter`
 
