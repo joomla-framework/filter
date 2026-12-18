@@ -94,6 +94,16 @@ class InputFilter
     public $xssAuto;
 
     /**
+     * Rewrite every tag which has no closing tag as a self-closing XHTML tag: `<br>` becomes `<br />`.
+     *
+     * Set this to false to keep such a tag the way it was written: `<br>` stays `<br>` and `<br />` stays `<br />`.
+     *
+     * @var    boolean
+     * @since  __DEPLOY_VERSION__
+     */
+    public $selfCloseSingleTags = true;
+
+    /**
      * The list the blocked tags for the instance.
      *
      * @var    string[]
@@ -618,8 +628,11 @@ class InputFilter
 
                     if ($closeTagPosition !== false && $closeTagPosition !== 0) {
                         $preTag .= '>';
-                    } else {
+                    } elseif ($this->selfCloseSingleTags || substr(rtrim($currentTag), -1) === '/') {
                         $preTag .= ' />';
+                    } else {
+                        // Keep a single tag which was not written as a self-closing tag as it is
+                        $preTag .= '>';
                     }
                 } else {
                     // Closing tag

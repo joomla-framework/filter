@@ -69,6 +69,32 @@ The fifth constructor argument, `$xssAuto`, defaults to `1` and enables the buil
 tags such as `script`, `iframe`, `object` and `style`, and for `on*` event handler attributes.
 Do not turn it off.
 
+#### Tags without a closing tag
+
+A tag that has no closing tag later in the string is rewritten as a self-closing XHTML tag. In
+HTML5 that changes how the markup is written, not what it means, but it is visible wherever the
+filtered string is shown or compared, and it applies to every unclosed tag, not only to void
+elements such as `br` and `img`:
+
+```php
+$filter->clean('one<br>two', 'html');    // one<br />two
+$filter->clean('<p>open only', 'html');  // <p />open only
+```
+
+Set the public property `$selfCloseSingleTags` to `false` to keep such tags the way they were
+written. A tag that was written as a self-closing tag stays one:
+
+```php
+$filter->selfCloseSingleTags = false;
+
+$filter->clean('one<br>two', 'html');    // one<br>two
+$filter->clean('one<br />two', 'html');  // one<br />two
+$filter->clean('<p>open only', 'html');  // <p>open only
+```
+
+The output is then no longer well-formed XML if the input was not, so leave the property at its
+default of `true` if the result is fed to an XML parser.
+
 ### A caution about the HTML filter
 
 `InputFilter` parses HTML with string operations rather than a parser, which means it makes
